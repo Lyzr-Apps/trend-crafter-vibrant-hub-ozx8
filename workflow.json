@@ -1,0 +1,112 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Content Brief",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Content Production Manager",
+        "nodeCategory": "agent",
+        "agent_id": "6999366037b6d94b64a41a92",
+        "agent_config": {
+          "name": "Content Production Manager",
+          "description": "Coordinates trend research and script drafting across platforms; aggregates final scripts for creator review. Routes revision feedback back to sub-agents.",
+          "role": "Content Production Coordinator",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 0.95,
+          "managed_agents": [
+            "69993638317f68b98913d936",
+            "6999364c93fc697812ccad59"
+          ]
+        }
+      },
+      {
+        "id": "trend_research_agent",
+        "type": "Agent",
+        "label": "Trend Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69993638317f68b98913d936",
+        "agent_config": {
+          "name": "Trend Research Agent",
+          "description": "Searches the web for current social media trends, viral formats, hashtags, and audience engagement patterns relevant to the creator's topic and creative/artistic niche.",
+          "role": "Social Media Trend Researcher",
+          "provider": "perplexity",
+          "model": "sonar-pro",
+          "temperature": 0.3,
+          "top_p": 1
+        }
+      },
+      {
+        "id": "script_drafting_agent",
+        "type": "Agent",
+        "label": "Script Drafting Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999364c93fc697812ccad59",
+        "agent_config": {
+          "name": "Script Drafting Agent",
+          "description": "Generates platform-specific scripts for Instagram, Facebook, and TikTok tailored to creative/comedic tone using trend research output.",
+          "role": "Multi-Platform Content Script Writer",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.75,
+          "top_p": 0.95
+        }
+      },
+      {
+        "id": "calendar_agent",
+        "type": "Agent",
+        "label": "Calendar Scheduling Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999367d02de7ae3dd4c1a7c",
+        "agent_config": {
+          "name": "Calendar Scheduling Agent",
+          "description": "Creates Google Calendar events for each platform post with title, platform label, date/time, and script summary in the event description.",
+          "role": "Content Calendar Scheduler",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "tools": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_CALENDARS"]
+        }
+      },
+      {
+        "id": "gmail_agent",
+        "type": "Agent",
+        "label": "Gmail Approval Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999368c93fc697812ccad61",
+        "agent_config": {
+          "name": "Gmail Approval Agent",
+          "description": "Composes and sends a structured approval email via Gmail containing all finalized scripts, platform labels, and scheduled dates to the designated approver/client.",
+          "role": "Content Approval Email Sender",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "tools": ["GMAIL_SEND_EMAIL"]
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "trend_research_agent" },
+      { "source": "manager_agent", "target": "script_drafting_agent" },
+      { "source": "manager_agent", "target": "calendar_agent" },
+      { "source": "calendar_agent", "target": "gmail_agent" },
+      { "source": "gmail_agent", "target": "output_node" }
+    ]
+  }
+}

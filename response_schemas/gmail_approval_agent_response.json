@@ -1,0 +1,22 @@
+{
+  "agent_name": "Gmail Approval Agent",
+  "agent_id": "6999368c93fc697812ccad61",
+  "description": "Composes and sends a structured approval email via Gmail containing all finalized scripts, platform labels, and scheduled dates to the designated approver/client.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "send_timestamp": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipient": "sample string",
+    "subject": "sample string",
+    "send_timestamp": "sample string",
+    "summary": "sample string"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "agent_name": "Calendar Scheduling Agent",
+  "agent_id": "6999367d02de7ae3dd4c1a7c",
+  "description": "Creates Google Calendar events for each platform post with title, platform label, date/time, and script summary in the event description.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "events_created": [
+      {
+        "platform": "string",
+        "event_title": "string",
+        "scheduled_date": "string",
+        "scheduled_time": "string",
+        "status": "string"
+      }
+    ],
+    "calendar_name": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "events_created": [
+      {
+        "platform": "sample string",
+        "event_title": "sample string",
+        "scheduled_date": "sample string",
+        "scheduled_time": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "calendar_name": "sample string",
+    "summary": "sample string"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "agent_name": "Content Production Manager",
+  "agent_id": "6999366037b6d94b64a41a92",
+  "description": "Coordinates trend research and script drafting across platforms; aggregates final scripts for creator review. Routes revision feedback back to sub-agents.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "trend_insights": {
+      "trending_topics": [
+        "string"
+      ],
+      "hashtags": {
+        "instagram": [
+          "string"
+        ],
+        "facebook": [
+          "string"
+        ],
+        "tiktok": [
+          "string"
+        ]
+      },
+      "viral_formats": [
+        "string"
+      ],
+      "engagement_insights": "string"
+    },
+    "scripts": {
+      "instagram": {
+        "hook": "string",
+        "body": "string",
+        "hashtags": [
+          "string"
+        ],
+        "cta": "string"
+      },
+      "facebook": {
+        "headline": "string",
+        "body": "string",
+        "hashtags": [
+          "string"
+        ],
+        "engagement_question": "string"
+      },
+      "tiktok": {
+        "hook": "string",
+        "script": "string",
+        "cta": "string",
+        "sound_suggestion": "string"
+      }
+    },
+    "status": "string",
+    "revision_notes": "string"
+  },
+  "example_response": {
+    "trend_insights": {
+      "trending_topics": [
+        "sample string"
+      ],
+      "hashtags": {
+        "instagram": [
+          "sample string"
+        ],
+        "facebook": [
+          "sample string"
+        ],
+        "tiktok": [
+          "sample string"
+        ]
+      },
+      "viral_formats": [
+        "sample string"
+      ],
+      "engagement_insights": "sample string"
+    },
+    "scripts": {
+      "instagram": {
+        "hook": "sample string",
+        "body": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "cta": "sample string"
+      },
+      "facebook": {
+        "headline": "sample string",
+        "body": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "engagement_question": "sample string"
+      },
+      "tiktok": {
+        "hook": "sample string",
+        "script": "sample string",
+        "cta": "sample string",
+        "sound_suggestion": "sample string"
+      }
+    },
+    "status": "sample string",
+    "revision_notes": "sample string"
+  }
+}
